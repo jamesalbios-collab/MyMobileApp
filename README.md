@@ -2,6 +2,27 @@
 
 This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
 
+## Accounts and data
+
+Sign-up and login work offline. Local accounts store a salted password verifier
+(never the password); profile, workout, cardio, meal, water, body-weight, and
+routine data is written to AsyncStorage before the app updates its UI. Local
+credentials are kept in SecureStore on iOS and Android.
+
+Cloud sync is optional. To enable it:
+
+1. Create a Supabase project and copy `.env.example` to `.env`.
+2. Set `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` to
+   the project URL and publishable key (the legacy anon key is also supported).
+   Do not put a service-role key in the app.
+3. Run [`supabase/schema.sql`](./supabase/schema.sql) in the Supabase SQL editor.
+4. Restart Expo so the public environment variables are loaded.
+
+With both variables set, Supabase Auth handles sign-up/login and row-level
+security limits cloud records to the signed-in user. Writes remain local-first;
+unsent changes are queued and retried at the next account sync. Without these
+variables, the app stays fully local and guest mode remains available.
+
 ## Get started
 
 1. Install dependencies
